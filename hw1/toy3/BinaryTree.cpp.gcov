@@ -1,0 +1,96 @@
+        -:    0:Source:BinaryTree.cpp
+        -:    0:Graph:BinaryTree.gcno
+        -:    0:Data:BinaryTree.gcda
+        -:    0:Runs:1
+        -:    1:#include "BinaryTree.h"
+        -:    2:#include <iostream>
+        -:    3:
+       29:    4:BinaryTree::Node::Node(int x) : value(x) {}
+        -:    5:
+        -:    6:// FULLY TESTED
+       29:    7:void BinaryTree::add(int value) {
+       29:    8:    Node *new_node = new Node(value);
+       29:    9:    if (m_root == nullptr) {
+        4:   10:        m_root = new_node;
+        4:   11:        return;
+        -:   12:    }
+        -:   13:
+       25:   14:    Node *node = m_root;
+        -:   15:
+        -:   16:    while (true) {
+       69:   17:        if (value <= node->value) {
+       21:   18:            if (node->left == nullptr) {
+       10:   19:                node->left = new_node;
+       10:   20:                return;
+        -:   21:            }
+       11:   22:            node = node->left;
+        -:   23:        } else {
+       48:   24:            if (node->right == nullptr) {
+       15:   25:                node->right = new_node;
+       15:   26:                return;
+        -:   27:            }
+       33:   28:            node = node->right;
+        -:   29:        }
+        -:   30:    }
+        -:   31:}
+        -:   32:
+        -:   33:// FULLY TESTED
+        3:   34:BinaryTree::Node *BinaryTree::remove_smallest(Node **root_ptr) {
+        3:   35:    Node **parent_slot = root_ptr;
+        3:   36:    Node *node = *root_ptr;
+        -:   37:
+        4:   38:    while (node->left != nullptr) {
+        1:   39:        parent_slot = &node->left;
+        1:   40:        node = *parent_slot;
+        -:   41:    }
+        -:   42:
+        3:   43:    *parent_slot = nullptr;
+        3:   44:    return node;
+        -:   45:}
+        -:   46:
+        -:   47:// FULLY TESTED
+        2:   48:BinaryTree::Node *BinaryTree::remove_largest(Node **root_ptr) {
+        2:   49:    Node **parent_slot = root_ptr;
+        2:   50:    Node *node = *root_ptr;
+        -:   51:
+        5:   52:    while (node->right != nullptr) {
+        3:   53:        parent_slot = &node->right;
+        3:   54:        node = *parent_slot;
+        -:   55:    }
+        -:   56:
+        2:   57:    *parent_slot = nullptr;
+        2:   58:    return node;
+        -:   59:}
+        -:   60:
+        -:   61:// FULLY TESTED
+       10:   62:bool BinaryTree::remove(int value) {
+       10:   63:    Node **parent_slot = &m_root;
+       10:   64:    Node *node = m_root;
+        -:   65:
+       29:   66:    while (node != nullptr) {
+       28:   67:        if (value == node->value) {
+        9:   68:            Node *replacement = nullptr;
+        -:   69:            
+        9:   70:            if (node->right != nullptr) {
+        3:   71:                replacement = remove_smallest(&node->right);
+        6:   72:            } else if (node->left != nullptr) {
+        2:   73:                replacement = remove_largest(&node->left);
+        -:   74:            }
+        -:   75:            
+        9:   76:            if (replacement != nullptr) {
+        5:   77:                replacement->left = node->left;
+        5:   78:                replacement->right = node->right;
+        -:   79:            }
+        9:   80:            *parent_slot = replacement;
+        9:   81:            delete node;
+        9:   82:            return true;
+       19:   83:        } else if (value <= node->value) {
+        3:   84:            parent_slot = &node->left;
+        -:   85:        } else {
+       16:   86:            parent_slot = &node->right;
+        -:   87:        }
+       19:   88:        node = *parent_slot;
+        -:   89:    }
+        -:   90:
+        1:   91:    return false;
+        -:   92:}

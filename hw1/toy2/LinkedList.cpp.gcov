@@ -1,0 +1,91 @@
+        -:    0:Source:LinkedList.cpp
+        -:    0:Graph:LinkedList.gcno
+        -:    0:Data:LinkedList.gcda
+        -:    0:Runs:1
+        -:    1:#include "LinkedList.h"
+        -:    2:
+       32:    3:LinkedList::Node::Node(int x) : value (x) {}
+        -:    4:
+       11:    5:LinkedList::Node *LinkedList::get_node(size_t idx) {
+       11:    6:    if (idx >= m_size) {
+        2:    7:        return nullptr;
+        -:    8:    }
+        -:    9:
+        -:   10:    LinkedList::Node *node;
+        9:   11:    if (idx < m_size/2) {
+        2:   12:        node = m_head;
+        5:   13:        for (size_t i = 0; i < idx; i++) {
+        3:   14:            node = node->next;
+        -:   15:        }
+        -:   16:    } else {
+        7:   17:        node = m_tail;
+       10:   18:        for (size_t i = m_size-1; i > idx; i--) {
+        3:   19:            node = node->prev;
+        -:   20:        }
+        -:   21:    }
+        9:   22:    return node;
+        -:   23:}
+        -:   24:
+        -:   25:// FULLY TESTED
+        4:   26:size_t LinkedList::size() {
+        4:   27:    return m_size;
+        -:   28:}
+        -:   29:
+        -:   30:// FULLY TESTED
+        5:   31:void LinkedList::push_front(int value) {
+        5:   32:    LinkedList::Node *node = new Node(value);
+        -:   33:    // Returns old increment and increases x
+        5:   34:    if (m_size++ == 0) {
+        1:   35:        m_tail = node;
+        -:   36:    } else {
+        4:   37:        m_head->prev = node;
+        4:   38:        node->next = m_head;
+        -:   39:    }
+        5:   40:    m_head = node;
+        5:   41:}
+        -:   42:
+        -:   43:// FULLY TESTED
+       27:   44:void LinkedList::push_back(int value) {
+       27:   45:    LinkedList::Node *node = new Node(value);
+       27:   46:    if (m_size++ == 0) {
+        4:   47:        m_head = node;
+        -:   48:    } else {
+       23:   49:        m_tail->next = node;
+       23:   50:        node->prev = m_tail;
+        -:   51:    }
+       27:   52:    m_tail = node;
+       27:   53:}
+        -:   54:
+        -:   55:// FULLY TESTED
+        2:   56:int LinkedList::operator[](size_t idx) {
+        2:   57:    LinkedList::Node *node = get_node(idx);
+        2:   58:    if (node == nullptr) {
+        1:   59:        throw std::out_of_range("invalid list index");
+        -:   60:    }
+        1:   61:    return node->value;
+        -:   62:}
+        -:   63:
+        -:   64:// FULLY TESTED
+        9:   65:bool LinkedList::erase(size_t idx) {
+        9:   66:    LinkedList::Node *node = get_node(idx);
+        9:   67:    if (node == nullptr) {
+        1:   68:        return false;
+        -:   69:    }
+        -:   70:
+        8:   71:    if (node->prev == nullptr) {
+        1:   72:        m_head = node->next;
+        -:   73:    } else {
+        7:   74:        node->prev->next = node->next;
+        -:   75:    }
+        -:   76:
+        8:   77:    if (node->next == nullptr) {
+        5:   78:        m_tail = node->prev;
+        -:   79:    } else {
+        3:   80:        node->next->prev = node->prev;
+        -:   81:    }
+        -:   82:
+        8:   83:    m_size--;
+        8:   84:    delete node;
+        -:   85:
+        8:   86:    return true;
+        -:   87:}

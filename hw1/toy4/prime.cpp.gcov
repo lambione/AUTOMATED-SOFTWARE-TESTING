@@ -1,0 +1,40 @@
+        -:    0:Source:prime.cpp
+        -:    0:Graph:prime.gcno
+        -:    0:Data:prime.gcda
+        -:    0:Runs:1
+        -:    1:#include "prime.h"
+        -:    2:
+function _Z8is_primei called 14 returned 100% blocks executed 100%
+       14:    3:bool is_prime(int n) {
+       14:    4:    if (n == 2 || n == 3) {
+branch  0 taken 93% (fallthrough)
+branch  1 taken 7%
+branch  2 taken 8% (fallthrough)
+branch  3 taken 92%
+        2:    5:        return true;
+        -:    6:    }
+        -:    7:
+       12:    8:    if (n <= 1 || (n % 2 == 0) || (n % 3 == 0)) {
+branch  0 taken 67% (fallthrough)
+branch  1 taken 33%
+branch  2 taken 75% (fallthrough)
+branch  3 taken 25%
+branch  4 taken 17% (fallthrough)
+branch  5 taken 83%
+        7:    9:        return false;
+        -:   10:    }
+        -:   11:
+        6:   12:    for (int i = 5; i * i <= n; i += 6) {
+branch  0 taken 67%
+branch  1 taken 33% (fallthrough)
+        4:   13:        if ((n % i == 0) || (n % (i + 2) == 0)) {
+branch  0 taken 50% (fallthrough)
+branch  1 taken 50%
+branch  2 taken 50% (fallthrough)
+branch  3 taken 50%
+        3:   14:            return false;
+        -:   15:        }
+        -:   16:    }
+        -:   17:
+        2:   18:    return true;
+        -:   19:}
