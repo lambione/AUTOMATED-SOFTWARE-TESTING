@@ -1,0 +1,7 @@
+Error: ASSERTION FAIL: a[i] >= x
+File: binary_search.c
+Line: 66
+assembly.ll line: 212
+State: 57
+Stack: 
+	#000000212 in main() at binary_search.c:66

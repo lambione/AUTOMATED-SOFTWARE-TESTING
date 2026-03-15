@@ -1,0 +1,4 @@
+array a[40] : w32 -> w8 = symbolic
+(query [(Slt (ReadLSB w32 4 a)
+              (ReadLSB w32 0 a))]
+        false)

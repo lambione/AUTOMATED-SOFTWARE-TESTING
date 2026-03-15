@@ -1,0 +1,23 @@
+klee -libc=uclibc -posix-runtime password.bc -sym-args 1 5 10
+PID: 16
+Using monotonic steady clock with 1/1000000000s resolution
+Started: 2026-03-15 16:14:18
+BEGIN searcher description
+<InterleavedSearcher> containing 2 searchers:
+RandomPathSearcher
+WeightedRandomSearcher::CoveringNew
+</InterleavedSearcher>
+END searcher description
+Finished: 2026-03-15 16:27:13
+Elapsed: 00:12:55
+KLEE: done: explored paths = 21
+KLEE: done: avg. constructs per query = 18
+KLEE: done: total queries = 23
+KLEE: done: valid queries = 1
+KLEE: done: invalid queries = 22
+KLEE: done: query cex = 23
+
+KLEE: done: total instructions = 21678
+KLEE: done: completed paths = 8
+KLEE: done: partially completed paths = 13
+KLEE: done: generated tests = 21

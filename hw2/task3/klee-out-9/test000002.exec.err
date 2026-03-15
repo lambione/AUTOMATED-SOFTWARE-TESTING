@@ -1,0 +1,9 @@
+Error: external call with symbolic argument: printf
+File: binary_search.c
+Line: 9
+assembly.ll line: 33
+State: 10
+Stack: 
+	#000000033 in print_data(arr=21253862653952, size=10, target=symbolic) at binary_search.c:9
+	#100000091 in binary_search(arr=21253862653952, size=10, target=symbolic) at binary_search.c:19
+	#200000219 in main() at binary_search.c:56

@@ -1,0 +1,9 @@
+KLEE: Using STP solver backend
+KLEE: SAT solver: MiniSat
+KLEE: Deterministic allocator: Using quarantine queue size 8
+KLEE: Deterministic allocator: globals (start-address=0x1460b8980000 size=10 GiB)
+KLEE: Deterministic allocator: constants (start-address=0x145e38980000 size=10 GiB)
+KLEE: Deterministic allocator: heap (start-address=0x135e38980000 size=1024 GiB)
+KLEE: Deterministic allocator: stack (start-address=0x133e38980000 size=128 GiB)
+KLEE: ERROR: binary_search.c:55: invalid klee_assume call (provably false)
+KLEE: NOTE: now ignoring this error at this location

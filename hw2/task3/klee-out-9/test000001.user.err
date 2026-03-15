@@ -1,0 +1,7 @@
+Error: invalid klee_assume call (provably false)
+File: binary_search.c
+Line: 55
+assembly.ll line: 215
+State: 1
+Stack: 
+	#000000215 in main() at binary_search.c:55

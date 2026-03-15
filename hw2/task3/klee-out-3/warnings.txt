@@ -1,0 +1,4 @@
+KLEE: WARNING: undefined reference to function: __isoc99_scanf
+KLEE: WARNING: undefined reference to function: printf
+KLEE: WARNING ONCE: calling external: printf(23304897032192) at binary_search.c:45 14
+KLEE: WARNING ONCE: calling external: __isoc99_scanf(23300870500352, 22109285511168) at binary_search.c:45 30

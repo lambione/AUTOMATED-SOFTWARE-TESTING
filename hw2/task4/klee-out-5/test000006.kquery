@@ -1,0 +1,16 @@
+array arg00[21] : w32 -> w8 = symbolic
+array arg01[21] : w32 -> w8 = symbolic
+array n_args[4] : w32 -> w8 = symbolic
+(query [(Sle 3
+              N0:(ReadLSB w32 0 n_args))
+         (Slt N0 6)
+         (Eq false (Slt 3 N0))
+         (Eq 52 (Read w8 0 arg00))
+         (Eq 50 (Read w8 1 arg00))
+         (Eq 0 (Read w8 2 arg00))
+         (Eq 108 (Read w8 0 arg01))
+         (Eq 105 (Read w8 1 arg01))
+         (Eq 102 (Read w8 2 arg01))
+         (Eq 101 (Read w8 3 arg01))
+         (Eq 0 (Read w8 4 arg01))]
+        false)

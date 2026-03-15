@@ -1,0 +1,7 @@
+Error: ASSERTION FAIL: 0
+File: maze.c
+Line: 108
+assembly.ll line: 194
+State: 678
+Stack: 
+	#000000194 in main(argc=1, argv=22378413670400) at maze.c:108

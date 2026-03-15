@@ -1,0 +1,13 @@
+KLEE: Using STP solver backend
+KLEE: SAT solver: MiniSat
+KLEE: Deterministic allocator: Using quarantine queue size 8
+KLEE: Deterministic allocator: globals (start-address=0x14b6578ff000 size=10 GiB)
+KLEE: Deterministic allocator: constants (start-address=0x14b3d78ff000 size=10 GiB)
+KLEE: Deterministic allocator: heap (start-address=0x13b3d78ff000 size=1024 GiB)
+KLEE: Deterministic allocator: stack (start-address=0x1393d78ff000 size=128 GiB)
+KLEE: ERROR: binary_search.c:63: ASSERTION FAIL: a[i] < x
+KLEE: NOTE: now ignoring this error at this location
+KLEE: ERROR: binary_search.c:66: ASSERTION FAIL: a[i] >= x
+KLEE: NOTE: now ignoring this error at this location
+KLEE: ERROR: binary_search.c:55: invalid klee_assume call (provably false)
+KLEE: NOTE: now ignoring this error at this location

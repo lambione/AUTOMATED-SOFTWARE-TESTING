@@ -1,0 +1,29 @@
+array a[40] : w32 -> w8 = symbolic
+(query [(Eq false
+             (Slt N0:(ReadLSB w32 4 a)
+                  (ReadLSB w32 0 a)))
+         (Eq false
+             (Slt N1:(ReadLSB w32 8 a)
+                  N0))
+         (Eq false
+             (Slt N2:(ReadLSB w32 12 a)
+                  N1))
+         (Eq false
+             (Slt N3:(ReadLSB w32 16 a)
+                  N2))
+         (Eq false
+             (Slt N4:(ReadLSB w32 20 a)
+                  N3))
+         (Eq false
+             (Slt N5:(ReadLSB w32 24 a)
+                  N4))
+         (Eq false
+             (Slt N6:(ReadLSB w32 28 a)
+                  N5))
+         (Eq false
+             (Slt N7:(ReadLSB w32 32 a)
+                  N6))
+         (Eq false
+             (Slt (ReadLSB w32 36 a)
+                  N7))]
+        false)

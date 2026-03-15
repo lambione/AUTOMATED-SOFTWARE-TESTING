@@ -1,0 +1,4 @@
+KLEE: WARNING: undefined reference to function: printf
+KLEE: WARNING: undefined reference to function: sleep
+KLEE: WARNING ONCE: calling external: printf(23387012952064, 12, 10) at maze.c:65 32
+KLEE: WARNING ONCE: calling external: sleep(1) at maze.c:77 2

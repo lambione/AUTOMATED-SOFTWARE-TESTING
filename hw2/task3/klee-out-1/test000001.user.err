@@ -1,0 +1,7 @@
+Error: Wrong size given to klee_make_symbolic
+File: binary_search.c
+Line: 42
+assembly.ll line: 97
+State: 1
+Stack: 
+	#000000097 in main() at binary_search.c:42

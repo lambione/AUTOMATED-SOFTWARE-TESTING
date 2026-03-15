@@ -1,0 +1,23 @@
+klee binary_search.bc
+PID: 25
+Using monotonic steady clock with 1/1000000000s resolution
+Started: 2026-03-15 14:21:35
+BEGIN searcher description
+<InterleavedSearcher> containing 2 searchers:
+RandomPathSearcher
+WeightedRandomSearcher::CoveringNew
+</InterleavedSearcher>
+END searcher description
+Finished: 2026-03-15 14:21:38
+Elapsed: 00:00:03
+KLEE: done: explored paths = 99
+KLEE: done: avg. constructs per query = 179
+KLEE: done: total queries = 121
+KLEE: done: valid queries = 22
+KLEE: done: invalid queries = 99
+KLEE: done: query cex = 121
+
+KLEE: done: total instructions = 2241
+KLEE: done: completed paths = 11
+KLEE: done: partially completed paths = 88
+KLEE: done: generated tests = 13
